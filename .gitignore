@@ -77,7 +77,7 @@ dist
 
 # Gatsby files
 .cache/
-public
+# public - we want to include our public directory for the web UI
 
 # Storybook build outputs
 .out

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure AI Search Chat</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> Azure AI Search Chat</h1>
+                <p>Ask questions about your documents using advanced AI search</p>
+            </div>
+            <div class="header-actions">
+                <button id="clearChat" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Clear Chat
+                </button>
+                <button id="toggleSidebar" class="btn btn-secondary">
+                    <i class="fas fa-bars"></i> Sources
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message">
+                        <div class="message-content">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Welcome to Azure AI Search Chat!</strong>
+                                <p>Ask me anything about your indexed documents. I'll search through your content and provide detailed answers with sources.</p>
+                                <ul>
+                                    <li>💬 <strong>Chat Mode:</strong> Get conversational responses with context</li>
+                                    <li>🔍 <strong>Search Mode:</strong> Find specific information quickly</li>
+                                    <li>🎯 <strong>Vector Search:</strong> Semantic similarity search</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="search-mode-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="searchModeToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="mode-label">
+                            <span id="currentMode">Chat Mode</span>
+                        </span>
+                    </div>
+                    
+                    <div class="input-container">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Ask me anything about your documents..."
+                            rows="1"
+                        ></textarea>
+                        <button id="sendMessage" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar for Sources -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-file-alt"></i> Sources</h3>
+                    <button id="closeSidebar" class="btn-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="sidebar-content" id="sidebarContent">
+                    <p class="no-sources">No sources available. Start a conversation to see relevant documents.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-robot fa-spin"></i>
+                <p>Searching and generating response...</p>
+            </div>
+        </div>
+
+        <!-- Error Toast -->
+        <div class="error-toast" id="errorToast">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorMessage"></span>
+            <button class="toast-close" id="closeError">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
